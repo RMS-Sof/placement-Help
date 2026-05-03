@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlacementEdge — IT Campus Recruitment Mastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #F4F6FA;
+    --sidebar-bg:  #FFFFFF;
+    --card-bg:     #FFFFFF;
+    --card-alt:    #FFFBF4;
+    --gold:        #C9952A;
+    --gold-light:  #A8780F;
+    --gold-pale:   #F5D98B;
+    --gold-tint:   rgba(201,149,42,0.10);
+    --text-main:   #1A2636;
+    --text-muted:  #5A6779;
+    --text-dim:    #8A95A5;
+    --cream:       #1A2636;
+    --success:     #1E6B3C;
+    --success-light:#2D8B52;
+    --danger:      #B52535;
+    --danger-light: #D9445A;
+    --info:        #1A5F8A;
+    --info-light:  #3A90C4;
+    --border:      rgba(201,149,42,0.22);
+    --border-light: rgba(0,0,0,0.07);
+    --shadow:      0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+    --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+    --sidebar-w:   260px;
+    --radius:      10px;
+    --radius-lg:   16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-light);
+    box-shadow: 2px 0 12px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .sidebar-brand {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border-light);
+    background: linear-gradient(135deg, #FFFDF8 0%, #FFF8EC 100%);
+  }
+  .sidebar-brand h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .sidebar-brand p {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .nav-section { padding: 16px 12px 8px; }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin-bottom: 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+  .nav-item:hover { background: var(--gold-tint); color: var(--text-main); }
+  .nav-item.active {
+    background: var(--gold-tint);
+    color: var(--gold-light);
+    border-color: rgba(201,149,42,0.2);
+    font-weight: 500;
+  }
+  .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-light);
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-height: 100vh;
+  }
+  .page { display: none; padding: 40px 48px; max-width: 960px; }
+  .page.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── PAGE HEADER ── */
+  .page-header { margin-bottom: 36px; }
+  .page-badge {
+    display: inline-block;
+    background: var(--gold-tint);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,149,42,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  /* ── EXECUTIVE CARD ── */
+  .exec-card {
+    background: linear-gradient(135deg, #FFFDF7 0%, #FFF8E8 100%);
+    border: 1px solid rgba(201,149,42,0.18);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .exec-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    color: rgba(201,149,42,0.10);
+    line-height: 1;
+  }
+  .exec-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #E8B84B 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(201,149,42,0.3);
+  }
+  .exec-name { font-size: 16px; font-weight: 600; color: var(--text-main); }
+  .exec-title { font-size: 12px; color: var(--gold-light); letter-spacing: 0.5px; margin-top: 2px; }
+  .exec-speech { font-size: 14.5px; color: var(--text-muted); line-height: 1.75; margin-top: 16px; font-style: italic; }
+
+  /* ── GRID & CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .card:hover { border-color: rgba(201,149,42,0.22); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .card-icon { font-size: 22px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+  .card-body { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  .trait-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .trait-card.green { border-left-color: var(--success-light); }
+  .trait-card.blue { border-left-color: var(--info-light); }
+  .trait-card.red { border-left-color: var(--danger-light); }
+  .trait-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+  .trait-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  .tip-card {
+    background: rgba(201,149,42,0.05);
+    border: 1px solid rgba(201,149,42,0.13);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .tip-num {
+    background: var(--gold);
+    color: #FFFFFF;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-text { font-size: 13.5px; color: var(--text-main); line-height: 1.65; }
+  .tip-text strong { color: var(--gold-light); font-weight: 600; }
+
+  .alert-box {
+    background: rgba(181,37,53,0.06);
+    border: 1px solid rgba(217,68,90,0.2);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #8B2033;
+    line-height: 1.65;
+  }
+  .alert-box.green {
+    background: rgba(30,107,60,0.06);
+    border-color: rgba(45,139,82,0.22);
+    color: #1E5A30;
+  }
+  .alert-box.blue {
+    background: rgba(26,95,138,0.06);
+    border-color: rgba(58,144,196,0.22);
+    color: #1A4C6A;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: 32px 0;
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* ── SCENARIO CARDS ── */
+  .scenario-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .scenario-header {
+    background: rgba(201,149,42,0.05);
+    border-bottom: 1px solid var(--border-light);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .scenario-header:hover { background: rgba(201,149,42,0.09); }
+  .scenario-tag {
+    background: rgba(181,37,53,0.1);
+    color: #9B2030;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .scenario-tag.amber { background: rgba(201,149,42,0.12); color: var(--gold-light); }
+  .scenario-title { font-size: 14px; font-weight: 600; color: var(--text-main); flex: 1; }
+  .scenario-toggle { color: var(--gold); font-size: 16px; transition: transform 0.3s; }
+  .scenario-toggle.open { transform: rotate(180deg); }
+  .scenario-body { padding: 20px; display: none; }
+  .scenario-body.open { display: block; }
+  .scenario-q { font-size: 14px; color: var(--gold-light); font-style: italic; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+  .scenario-escape {
+    background: rgba(30,107,60,0.06);
+    border: 1px solid rgba(45,139,82,0.18);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #1E5535;
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+  .escape-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--success-light);
+    margin-bottom: 8px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn.active { background: var(--gold-tint); border-color: rgba(201,149,42,0.25); color: var(--gold-light); font-weight: 600; }
+  .tab-btn:hover:not(.active) { background: #F8F9FC; color: var(--text-main); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ── BODY LANGUAGE VISUAL ── */
+  .posture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .posture-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .posture-card.do { border-top: 2px solid var(--success-light); }
+  .posture-card.dont { border-top: 2px solid var(--danger-light); }
+  .posture-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .posture-card.do .posture-label { color: var(--success-light); }
+  .posture-card.dont .posture-label { color: var(--danger-light); }
+  .posture-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+  .posture-check { color: var(--success-light); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .posture-cross { color: var(--danger-light); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── STATS ROW ── */
+  .stats-row { display: flex; gap: 12px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    flex: 1;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); font-weight: 600; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+
+  /* ── GOOF-UP GUIDE ── */
+  .goof-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--danger-light);
+    box-shadow: var(--shadow-sm);
+  }
+  .goof-situation { font-size: 13px; font-weight: 600; color: #A02030; margin-bottom: 10px; }
+  .goof-wrong {
+    background: rgba(181,37,53,0.05);
+    border: 1px solid rgba(217,68,90,0.14);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #7A3040;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .goof-right {
+    background: rgba(30,107,60,0.06);
+    border: 1px solid rgba(45,139,82,0.16);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #1E5030;
+  }
+  .goof-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    #sidebar { width: 200px; }
+    #main { margin-left: 200px; }
+    .page { padding: 28px 24px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .posture-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <h1>PlacementEdge</h1>
+    <p>IT Recruitment Mastery</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="showPage('home', this)">
+      <span class="nav-icon">🏛</span> Executive Brief
+    </div>
+    <div class="nav-item" onclick="showPage('traits', this)">
+      <span class="nav-icon">🎯</span> What Companies Want
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Skill Building</div>
+    <div class="nav-item" onclick="showPage('communication', this)">
+      <span class="nav-icon">🗣</span> Communication & Body
+    </div>
+    <div class="nav-item" onclick="showPage('goofy', this)">
+      <span class="nav-icon">🚨</span> When You Goof Up
+    </div>
+    <div class="nav-item" onclick="showPage('tricky', this)">
+      <span class="nav-icon">♟</span> Tricky Situations
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    Designed by Prof. Rahul M. Samant | HOD-IT, NBNSTIC.
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- ═══════════════ HOME PAGE ═══════════════ -->
+  <div id="page-home" class="page active">
+    <div class="page-header">
+      <div class="page-badge">HOD-IT Briefing</div>
+      <h2 class="page-title">Welcome to PlacementEdge</h2>
+      <p class="page-subtitle">Your complete preparation guide for IT campus placements — expert strategies, recovery scripts, and insider advice from 30 years of recruitment experience.</p>
+    </div>
+
+    <div class="exec-card">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="exec-avatar">RS</div>
+        <div>
+          <div class="exec-name">Rahul M. Samant</div>
+          <div class="exec-title">Mentor and HOD-IT</div>
+        </div>
+      </div>
+      <div class="exec-speech">
+        "I have taught over 10,000 engineering students in 30 years. I can tell you — the difference between a selected and a rejected candidate is rarely the technical knowledge. It is always the <em>presence</em>: how you walk in, how you sit down, how you handle silence, how you recover from a mistake. This platform will show you exactly what we look for — and what quietly disqualifies you before you finish your first sentence."
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Rounds Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Interview Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Tricky Scenarios</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Expert Tips</div>
+      </div>
+    </div>
+
+    <div class="section-heading">The Three Rounds You Must Master</div>
+    <p class="section-sub">Every IT company's selection process follows a predictable structure. Know each phase inside out.</p>
+
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <div class="card-title">Technical Round</div>
+        <div class="card-body">Data structures, algorithms, OOP, OS, DBMS, coding problems, system design. Tests your engineering foundation.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👔</div>
+        <div class="card-title">HR / Personal Round</div>
+        <div class="card-body">Personality assessment, cultural fit, situational questions, strengths/weaknesses, career goals, and pressure handling.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-title">Group Discussion</div>
+        <div class="card-body">Leadership, communication, logical argumentation, listening ability, and how you collaborate under competitive conditions.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="alert-box green">
+      <strong>Executive Tip:</strong> Use the sidebar to navigate each section. Start with "What Companies Want" if this is your first session, then work through Communication, Goof-Up recovery, and Tricky Situations.
+    </div>
+  </div>
+
+  <!-- ═══════════════ TRAITS PAGE ═══════════════ -->
+  <div id="page-traits" class="page">
+    <div class="page-header">
+      <div class="page-badge">Hiring Criteria</div>
+      <h2 class="page-title">What IT Companies Actually Want</h2>
+      <p class="page-subtitle">These are not opinions — they are the explicit and implicit filters used across TCS, Infosys, Wipro, Accenture, Cognizant, and top product companies.</p>
+    </div>
+
+    <div class="exec-card">
+      <div class="exec-speech">
+        "We do not hire the topper. We hire the most <em>deployable</em> engineer. Someone who can sit next to a client, write clean code, and make their team better. Academic marks are a threshold, not a ticket."
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'traits-tech')">Technical Traits</button>
+      <button class="tab-btn" onclick="switchTab(this,'traits-soft')">Soft Skills</button>
+      <button class="tab-btn" onclick="switchTab(this,'traits-attitude')">Attitude & Mindset</button>
+      <button class="tab-btn" onclick="switchTab(this,'traits-dealbreak')">Instant Dealbreakers</button>
+    </div>
+
+    <div id="traits-tech" class="tab-content active">
+      <div class="trait-card">
+        <div class="trait-title">🔷 Strong Fundamentals — Not Just Syntax</div>
+        <div class="trait-body">We want candidates who understand <em>why</em> a linked list beats an array in certain scenarios — not just someone who memorized syntax. Conceptual clarity across DSA, OOP, OS, Networks, and DBMS is non-negotiable for any reputed IT company.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">🔷 Ability to Write Readable Code</div>
+        <div class="trait-body">Variable naming, modular thinking, commenting key logic blocks. We look at your whiteboard code and judge your engineering habits immediately. Spaghetti code signals a candidate who has never worked in a team.</div>
+      </div>
+      <div class="trait-card blue">
+        <div class="trait-title">🔷 Debugging Mindset</div>
+        <div class="trait-body">Can you think through an error? We often give code with a bug and watch how you approach it — systematically or randomly. Systematic debugging shows professional readiness.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-title">🔷 Project Depth Over Breadth</div>
+        <div class="trait-body">We prefer one well-understood project over five projects you cannot explain. Be ready to go 5 levels deep on your project — architecture, choice of tech stack, challenges, and what you would improve.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">🔷 Awareness of Newer Technologies</div>
+        <div class="trait-body">You need not be an expert, but you should know what Cloud, APIs, microservices, CI/CD, and DevOps mean conceptually. Companies are annoyed by graduates who have never heard of Docker.</div>
+      </div>
+      <div class="trait-card blue">
+        <div class="trait-title">🔷 Problem Decomposition</div>
+        <div class="trait-body">When given a complex question, break it into sub-problems and solve sequentially. Candidates who rush to code before understanding the problem are flagged immediately.</div>
+      </div>
+    </div>
+
+    <div id="traits-soft" class="tab-content">
+      <div class="trait-card">
+        <div class="trait-title">💬 Structured Communication</div>
+        <div class="trait-body">Say what you mean, mean what you say. Use the STAR method (Situation, Task, Action, Result) for behavioural questions. Rambling is the #1 soft-skill failure point in interviews.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">💬 Active Listening</div>
+        <div class="trait-body">Candidates who interrupt us, answer a different question, or ask us to repeat the question more than twice concern us. Show you are engaged by nodding slightly, maintaining eye contact, and pausing before answering.</div>
+      </div>
+      <div class="trait-card blue">
+        <div class="trait-title">💬 Clarity in Uncertainty</div>
+        <div class="trait-body">"I am not certain, but based on my understanding..." is a powerful phrase. It shows intellectual honesty, which we value far more than fake confidence.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-title">💬 Team Orientation Language</div>
+        <div class="trait-body">Notice candidates who say "I built the entire system" vs "Our team designed the backend and I owned the database module." The latter signals maturity. Teams build products, not individuals.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">💬 Conciseness</div>
+        <div class="trait-body">In a GD or interview, less is more. A focused 40-second answer beats a rambling 3-minute one. We are testing how your brain organises information — that reflects how you will communicate with clients.</div>
+      </div>
+    </div>
+
+    <div id="traits-attitude" class="tab-content">
+      <div class="trait-card">
+        <div class="trait-title">🧠 Growth Mindset — Genuine Curiosity</div>
+        <div class="trait-body">When I ask "What did you do last month to improve yourself?", I want a real answer. Self-learning, an online course, a side project, reading tech blogs — these show drive. "Nothing" is a disqualifier.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">🧠 Ownership Mentality</div>
+        <div class="trait-body">Do not blame the professor, the course structure, or the college infrastructure. What did <em>you</em> do despite the constraints? Ownership language — "I decided to," "I took the initiative to" — signals leadership potential.</div>
+      </div>
+      <div class="trait-card blue">
+        <div class="trait-title">🧠 Adaptability</div>
+        <div class="trait-body">IT companies rotate you across projects, technologies, and geographies. A candidate who says "I only want to work in Python" in their first year is a liability. Show flexibility and excitement about learning.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-title">🧠 Composure Under Pressure</div>
+        <div class="trait-body">We stress-test candidates deliberately. A raised eyebrow, a long silence, "Are you sure about that?" — we watch how you handle it. Smile, reconsider calmly, and stand your ground if you are right.</div>
+      </div>
+      <div class="trait-card green">
+        <div class="trait-title">🧠 Cultural Fit & Ethics</div>
+        <div class="trait-body">IT companies have reputational risk from employees. We watch for integrity signals — how you talk about previous internship colleagues, how you handle hypothetical ethical dilemmas, whether your body language aligns with your words.</div>
+      </div>
+    </div>
+
+    <div id="traits-dealbreak" class="tab-content">
+      <div class="alert-box">
+        <strong>⛔ Arrogance masked as confidence.</strong> "I am the best in my college" without data is an immediate red flag. Confidence is "I have solved X problems on LeetCode and led Y project." Arrogance has no evidence.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ Not knowing your own resume.</strong> If it is on your CV, be ready to defend every single word. We have rejected candidates for listing "Machine Learning" and not being able to explain a decision tree.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ Negativity about your college or professors.</strong> It signals that you will do the same about our company someday. Never speak negatively about anyone in an interview.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ Salary as primary motivation.</strong> When asked "Why do you want to join us?", leading with salary expectations is terminal. Lead with the company's technology stack, culture, or learning opportunities.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ No questions for us.</strong> Saying "I have no questions" when asked signals zero research and zero curiosity. Always have two thoughtful questions ready.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ Dishonesty about skills.</strong> It is better to say "I have basic exposure to Kubernetes" than claim expertise and fail the follow-up. We respect humility. We terminate for dishonesty.
+      </div>
+      <div class="alert-box">
+        <strong>⛔ Casual appearance or hygiene.</strong> Even in a hybrid world, campus interviews require professional formal attire, clean shoes, and personal grooming. First impressions are formed in 7 seconds.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ COMMUNICATION PAGE ═══════════════ -->
+  <div id="page-communication" class="page">
+    <div class="page-header">
+      <div class="page-badge">Execution Skills</div>
+      <h2 class="page-title">Communication, Body Language & Posture</h2>
+      <p class="page-subtitle">55% of communication is body language. 38% is tone. Only 7% is the actual words. Master the non-verbal game first.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'comm-body')">Body Language</button>
+      <button class="tab-btn" onclick="switchTab(this,'comm-speaking')">Speaking Tips</button>
+      <button class="tab-btn" onclick="switchTab(this,'comm-posture')">Posture & Entry</button>
+      <button class="tab-btn" onclick="switchTab(this,'comm-gd')">GD-Specific Tips</button>
+    </div>
+
+    <div id="comm-body" class="tab-content active">
+      <div class="posture-grid">
+        <div class="posture-card do">
+          <div class="posture-label">✓ Do These</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Maintain soft, steady eye contact (60–70% of the time). Look at all panel members, not just the one talking.</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Smile naturally at the beginning and occasionally during conversation. It signals warmth and confidence.</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Nod slowly while listening. It signals engagement and comprehension.</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Use open palm gestures when explaining — it projects honesty and openness.</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Lean forward slightly when interested in a question — shows engagement.</div>
+          <div class="posture-item"><span class="posture-check">✓</span>Keep feet flat on the floor, pointing toward the interviewer.</div>
+        </div>
+        <div class="posture-card dont">
+          <div class="posture-label">✗ Never Do These</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Cross your arms — it is perceived as defensiveness and closed-off energy.</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Touch your face, nose, or neck repeatedly — signals anxiety or dishonesty.</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Tap your feet, click your pen, or fidget with objects — highly distracting and shows nerves.</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Look down at the table while speaking — implies low confidence or shame.</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Stare intensely without blinking — comes across as aggressive or uncomfortable.</div>
+          <div class="posture-item"><span class="posture-cross">✗</span>Slouch or lean back — reads as disrespect or disinterest.</div>
+        </div>
+      </div>
+
+      <div class="section-heading" style="font-size:20px;">The Power of the Handshake</div>
+      <div class="tip-card"><div class="tip-num">1</div><div class="tip-text"><strong>Firm but not crushing.</strong> A limp handshake signals low confidence. A bone-crusher signals aggression. Two to three pumps, firm grip, then release.</div></div>
+      <div class="tip-card"><div class="tip-num">2</div><div class="tip-text"><strong>Make eye contact during the handshake.</strong> Looking away while shaking hands disconnects you from the person instantly.</div></div>
+      <div class="tip-card"><div class="tip-num">3</div><div class="tip-text"><strong>Verbal + physical synchrony.</strong> "Good morning, sir/ma'am" must happen simultaneously with the handshake — not before or after.</div></div>
+    </div>
+
+    <div id="comm-speaking" class="tab-content">
+      <div class="tip-card"><div class="tip-num">1</div><div class="tip-text"><strong>Pause before speaking.</strong> A 2-second pause after a question signals thoughtfulness, not ignorance. "That's an interesting question — let me think for a moment" is a powerful phrase.</div></div>
+      <div class="tip-card"><div class="tip-num">2</div><div class="tip-text"><strong>Structured answers — always.</strong> Use: Point → Reason → Example → Summary. This makes you sound organised even when you are improvising.</div></div>
+      <div class="tip-card"><div class="tip-num">3</div><div class="tip-text"><strong>Vary your pace.</strong> Speak slower for key points, slightly faster during narratives. Monotone delivery kills engagement in under 60 seconds.</div></div>
+      <div class="tip-card"><div class="tip-num">4</div><div class="tip-text"><strong>Eliminate filler words.</strong> "Um," "basically," "like," "you know" — these are mental placeholders that leak out of nervous speakers. Replace them with silence.</div></div>
+      <div class="tip-card"><div class="tip-num">5</div><div class="tip-text"><strong>End with a landing statement.</strong> "So in summary, my key takeaway is..." signals that you have concluded your thought, preventing the awkward trailing-off effect.</div></div>
+      <div class="tip-card"><div class="tip-num">6</div><div class="tip-text"><strong>Mirror technical vocabulary.</strong> If the interviewer uses the word "orchestration," use it back. Vocabulary mirroring builds subconscious rapport.</div></div>
+      <div class="tip-card"><div class="tip-num">7</div><div class="tip-text"><strong>Volume control matters.</strong> Speak at 20% louder than your natural indoor voice in an interview room. Low volume is confused with low confidence universally.</div></div>
+      <div class="tip-card"><div class="tip-num">8</div><div class="tip-text"><strong>Redirect with confidence.</strong> If you don't know: "I haven't worked with that specific technology, but the closest I've used is X, and here's how I'd approach the transition..."</div></div>
+    </div>
+
+    <div id="comm-posture" class="tab-content">
+      <div class="section-heading" style="font-size:20px;margin-bottom:16px;">The Moment You Enter the Room</div>
+      <div class="tip-card"><div class="tip-num">1</div><div class="tip-text"><strong>Knock, wait, then enter.</strong> Even if the door is open. It signals respect for their space and shows professionalism. One or two firm knocks.</div></div>
+      <div class="tip-card"><div class="tip-num">2</div><div class="tip-text"><strong>Do not sit until invited.</strong> Stand behind the chair, maintain composure. This 10-second ritual already separates you from 60% of candidates who just walk in and sit.</div></div>
+      <div class="tip-card"><div class="tip-num">3</div><div class="tip-text"><strong>The Power Sit.</strong> Sit with your back straight but not rigid, occupying 70% of the chair — not perched nervously at the edge, not lounging back. Feet flat, hands resting open on the table or lap.</div></div>
+      <div class="tip-card"><div class="tip-num">4</div><div class="tip-text"><strong>Place your documents neatly.</strong> Folder on the table — do not rifle through it nervously. Have your resume on top, pre-opened if needed. Disorganised documents signal a disorganised mind.</div></div>
+      <div class="tip-card"><div class="tip-num">5</div><div class="tip-text"><strong>Phone on silent and face-down or in bag.</strong> Non-negotiable. A phone on the table is an insult to the interviewer's time.</div></div>
+      <div class="tip-card"><div class="tip-num">6</div><div class="tip-text"><strong>Exit with the same energy.</strong> Stand, say "Thank you for your time, sir/ma'am, I look forward to hearing from you," shake hands, and exit without rushing. The last impression anchors the memory.</div></div>
+
+      <div class="section-divider"></div>
+      <div class="section-heading" style="font-size:20px;margin-bottom:16px;">Attire — The Unspoken Signal</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">For Men</div>
+          <div class="card-body">Formal shirt (white, light blue, or subtle check) tucked in, formal trousers (black/charcoal/navy), leather formal shoes (clean, polished). Simple belt matching shoes. Minimal accessories. Hair neatly combed. Clean shave or well-trimmed beard.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">For Women</div>
+          <div class="card-body">Formal kurti/salwar suit or western formal (blazer + trousers), in muted professional tones. Minimal jewellery. Hair tied or neatly styled. Subtle makeup if any. Closed-toe formal footwear. Avoid flashy colors, excessive perfume, or casual fabrics.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="comm-gd" class="tab-content">
+      <div class="tip-card"><div class="tip-num">1</div><div class="tip-text"><strong>Initiate early but not first always.</strong> Initiating shows leadership. But if you are unsure about the topic, wait 30 seconds, listen to two speakers, then enter with a structured framework that builds on what was said.</div></div>
+      <div class="tip-card"><div class="tip-num">2</div><div class="tip-text"><strong>The Bridge Technique.</strong> "That is a valid point, Anjali. Building on that — I think the key factor we are missing is..." This shows you listened AND can build, rather than just broadcasting your own views.</div></div>
+      <div class="tip-card"><div class="tip-num">3</div><div class="tip-text"><strong>Control your airtime.</strong> Speak 3–4 times in a 20-minute GD. Quality over quantity. One data point or unique insight is worth more than five empty repetitions.</div></div>
+      <div class="tip-card"><div class="tip-num">4</div><div class="tip-text"><strong>Use data and specific examples.</strong> "According to NASSCOM, India's IT sector employs 5.4 million professionals..." instantly elevates your credibility above opinion-only speakers.</div></div>
+      <div class="tip-card"><div class="tip-num">5</div><div class="tip-text"><strong>Manage aggression gracefully.</strong> If someone cuts you off: pause, smile slightly, then say calmly "Let me just finish this point..." — do not raise your voice or show frustration.</div></div>
+      <div class="tip-card"><div class="tip-num">6</div><div class="tip-text"><strong>Offer to summarise.</strong> "If no one minds, I would like to attempt a summary of the key positions we have discussed..." — this is a high-value leadership signal that evaluators notice immediately.</div></div>
+      <div class="tip-card"><div class="tip-num">7</div><div class="tip-text"><strong>Body language in a GD.</strong> Face the current speaker, not just the evaluator. Make eye contact around the room. Sit upright throughout — evaluators watch you even when you are not speaking.</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ GOOF-UP GUIDE ═══════════════ -->
+  <div id="page-goofy" class="page">
+    <div class="page-header">
+      <div class="page-badge">Crisis Management</div>
+      <h2 class="page-title">When You Goof Up — Recovery Protocols</h2>
+      <p class="page-subtitle">Everyone makes mistakes in interviews. The difference between selected and rejected is <em>how fast and how gracefully you recover.</em></p>
+    </div>
+
+    <div class="exec-card">
+      <div class="exec-speech">
+        "I have selected candidates who gave a wrong technical answer — because the way they caught and corrected themselves showed me exactly how they would handle a production bug at 2 AM. Recovery is a skill. Practice it."
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You gave a completely wrong technical answer and the interviewer is waiting</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Freeze, keep defending the wrong answer, or trail off into silence and stare at the table.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        "Actually, let me reconsider that. I think I conflated two concepts — what I described is closer to [X]. The correct answer for your question would be [Y], because [brief reason]. I apologise for the error." Then move forward naturally.
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You completely blank out on a question you definitely know</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> "I know this, I know this... umm... I studied this..." (visible panic, prolonged silence, stuttering).</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        "I have studied this — could I have a moment to organise my thoughts?" Then pause for 5 seconds, breathe, and start from first principles. If it still does not come: "I seem to be drawing a blank on this right now — could we come back to it? I would like to think it through properly."
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You interrupted the interviewer mid-sentence</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Keep talking, or freeze awkwardly and say nothing.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        Immediately stop, put your hand slightly forward as a gesture of pause, and say: "I apologise for interrupting — please continue." Then listen fully before you speak again. This actually demonstrates emotional intelligence.
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You contradicted yourself — said something opposite to what you said 5 minutes ago</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Try to confuse the interviewer or pretend you did not say it originally.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        "You are right to notice that — what I said earlier and what I said just now are contradictory. On reflection, I believe [position X] is more accurate because [reason]. Thank you for the push — that was a good catch."
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: Your phone rings during the interview</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Fumbling, checking who it is, apologising profusely, going red in the face.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        Calmly reach for your phone without looking at the screen, silence it in one smooth motion, look up and say: "My sincere apologies — that should not have happened." Then continue exactly where you left off. Do not dwell on it; the interviewer will not either if you handle it smoothly.
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You start crying or visibly tear up under emotional questions</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Apologise repeatedly, look down in embarrassment, or lose composure entirely.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        Pause, look up slightly, take one slow breath, and say: "That is a topic that is genuinely important to me — let me take a moment." Then continue. Authentic emotion, when controlled, is respected. Losing control is not.
+      </div>
+    </div>
+
+    <div class="goof-card">
+      <div class="goof-situation">🔴 Situation: You are caught in a lie on your resume</div>
+      <div class="goof-wrong"><strong>Wrong response:</strong> Double down, elaborate the lie further, or deflect aggressively.</div>
+      <div class="goof-right">
+        <div class="goof-label" style="color:var(--success-light);">✓ Recovery Script</div>
+        This is severe. The only recovery is immediate, complete honesty: "I want to be transparent with you — what I listed was an exaggeration of my actual exposure. The truth is [X]. I understand if that affects your assessment." Integrity recovery is always better than the compounding cost of dishonesty.
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="alert-box green">
+      <strong>The Golden Recovery Rule:</strong> Acknowledge → Correct → Move Forward. Never dwell on the mistake for more than 15 seconds. The interviewer's short-term memory of a blunder fades if you pivot confidently.
+    </div>
+  </div>
+
+  <!-- ═══════════════ TRICKY SITUATIONS ═══════════════ -->
+  <div id="page-tricky" class="page">
+    <div class="page-header">
+      <div class="page-badge">Advanced Preparation</div>
+      <h2 class="page-title">Tricky Situations & Escape Routes</h2>
+      <p class="page-subtitle">These are the curveballs we throw deliberately. Every experienced interviewer has a set of traps — here is how to navigate each one.</p>
+    </div>
+
+    <div class="exec-card">
+      <div class="exec-speech">
+        "We ask tricky questions not to humiliate you — we ask them to see how your brain works under uncertainty. There is almost always a graceful path through. Knowing it in advance is the difference between composure and panic."
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Stress Test</span>
+        <span class="scenario-title">"You seem under-prepared for this interview."</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">The interviewer says this flatly, without explanation, watching your reaction.</div>
+        <div class="trait-body" style="font-size:13.5px;">This is a deliberate stress test. The wrong move is to become defensive or apologetic. They are testing composure and self-awareness.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          Smile calmly and say: "I appreciate the honest feedback. Could you tell me specifically where you see that gap? I'd like to address it directly." This response shows confidence, maturity, and coachability simultaneously. If they cannot give a specific answer, you have just turned the test around on them.
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Stress Test</span>
+        <span class="scenario-title">"Why should I hire you over the 200 other candidates I interviewed today?"</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Direct, aggressive framing designed to destabilise your self-confidence.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "That is a fair question. I cannot speak to the 200 others, but I can tell you exactly what I bring: [Specific skill 1 with evidence + Specific skill 2 with evidence + Attitude statement]. I believe these align specifically with what your team needs for [role/project]. At the end of the day, that alignment matters more than the headcount."
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag amber">Ethical Trap</span>
+        <span class="scenario-title">"Would you share company data if a competitor offered you double your salary?"</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">An ethics trap. They are testing values and whether you can articulate them clearly.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "Absolutely not. Beyond the obvious legal implications, company data is the trust foundation of every professional relationship I would ever build. My integrity is not a variable — it is not for sale at any price. If I felt undervalued, I would raise the conversation with my manager directly, or seek opportunities elsewhere through ethical means."
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Paradox Question</span>
+        <span class="scenario-title">"What is your biggest weakness?" — and you list a real one</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Candidate lists "I procrastinate sometimes." Interviewer presses: "That is a serious problem for a software professional. Why should I take that risk?"</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "That is fair — procrastination in a deadline-driven environment is a real risk. What I want to be clear about is: I mentioned it because I am actively managing it. I now use time-boxing, daily stand-up accountability with peers, and Pomodoro blocks for complex tasks. My last project was delivered two days ahead of schedule as a direct result. Awareness + system is the solution."
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Trick Question</span>
+        <span class="scenario-title">"Sell me this pen." (Or any random object)</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Unexpected in a tech interview but increasingly used to test thinking on feet, sales mindset, and creativity.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          Ask a question first: "Before I pitch it — could I ask, when did you last use a pen and what frustrated you about it?" Listen to their answer. Then: "This pen addresses exactly that. [Feature → Benefit matching their stated frustration]." This demonstrates customer-centric thinking — a massive plus in any tech company.
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Trap</span>
+        <span class="scenario-title">"Your CGPA is only 6.8. That concerns me."</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Direct challenge to your academic record — testing if you can own your narrative.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "I hear that concern, and I want to address it directly. My GPA reflects a period where I was distributing my time across [project/startup/open-source work/hackathons]. During that same period, I built [specific project], contributed to [specific achievement], and developed skills that classroom-only focus would not have given me. I believe my output demonstrates more than the GPA number. I am happy to walk through my technical work in detail."
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag amber">Scenario</span>
+        <span class="scenario-title">"Where do you see yourself in 5 years?" (In a service company)</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Candidates often answer "I want to be a manager" or "I want to start my own company" — both are danger zones for service companies.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "In five years, I see myself as a technically strong, client-trusted professional who has taken on increasing ownership of project modules. I want to be someone the team depends on for complex problem-solving — and I am open to growing into a mentorship role as I gain experience. I am excited about the depth your organisation allows in specialised tracks."
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">GD Trap</span>
+        <span class="scenario-title">In GD: Someone aggressively dominates and shouts over you repeatedly</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">The evaluator is watching how you handle interpersonal conflict, not just what you say.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          Do not match their energy or get visibly frustrated. Wait for a natural pause, then calmly but firmly: "I would appreciate a moment to complete my point — I believe it adds something important to the discussion." Maintain a level tone. After the GD, evaluators consistently rate composed under-pressure candidates above aggressive loudmouths.
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" onclick="toggleScenario(this)">
+        <span class="scenario-tag">Logic Trap</span>
+        <span class="scenario-title">"How many golf balls fit in a school bus?" (Fermi Estimation)</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-q">Product companies, consulting interviews — increasingly asked. Tests structured thinking, not the correct answer.</div>
+        <div class="scenario-escape">
+          <div class="escape-label">✦ Escape Route</div>
+          "Great — let me think through this systematically. A standard school bus is roughly 20 feet long, 8 feet wide, 6 feet tall — that is about 960 cubic feet. A golf ball is approximately 1.68 inches in diameter, roughly 2.5 cubic inches. Accounting for about 36% packing efficiency, I estimate roughly [calculated number] golf balls. My estimate could be off but the reasoning framework should hold." Always show your method — the method IS the answer.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="alert-box blue">
+      <strong>Master Principle:</strong> In every tricky situation, the first 3 seconds matter most. Before you speak — breathe, nod, and buy yourself time with a bridging phrase like "That is a thoughtful question" or "Let me think about that clearly." Your composure in that moment signals more than any answer.
+    </div>
+  </div>
+
+</main>
+
+<script>
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+function switchTab(btn, tabId) {
+  const tabGroup = btn.closest('.tab-bar');
+  tabGroup.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const allTabs = tabGroup.parentElement.querySelectorAll('.tab-content');
+  allTabs.forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+function toggleScenario(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.scenario-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+</script>
+</body>
+</html>
